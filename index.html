@@ -20,6 +20,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Abdullah Bajandooh", "alternateName": "عبدالله باجندوح", "honorificPrefix": "Eng.", "jobTitle": "IT Officer · Web, App & Systems Developer", "worksFor": {"@type": "Organization", "name": "Reyadah Association for Building and Developing Youth Capacities"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Hadhramaut University"}, "memberOf": {"@type": "Organization", "name": "Saudi Council of Engineers"}, "url": "https://abdullah-bajandooh.github.io/", "image": "https://abdullah-bajandooh.github.io/og-image.png", "sameAs": ["https://www.linkedin.com/in/abdullah-bajandooh", "https://github.com/abdullah-bajandooh"], "address": {"@type": "PostalAddress", "addressCountry": "SA"}}</script>
 
 <meta name="theme-color" content="#10201C">
+<script>try{var t=localStorage.getItem('ab-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310201C'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-weight='700' font-size='24' fill='%23F3FAF6'%3EAB%3C/text%3E%3C/svg%3E">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -90,6 +91,12 @@ p{margin:0}
 .pn{font:500 11px var(--mono);opacity:.7}
 .lang{flex:none;height:38px;min-width:58px;padding-inline:12px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px var(--body);cursor:pointer}
 .lang:hover{border-color:var(--ink)}
+.theme{flex:none;display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.theme:hover{border-color:var(--ink)}
+.theme svg{width:18px;height:18px}
+.theme .i-sun{display:none}
+.theme[data-mode="dark"] .i-sun{display:block}
+.theme[data-mode="dark"] .i-moon{display:none}
 @media (max-width:560px){.pn{display:none}.port{padding:6px 8px;gap:6px}}
 
 /* ---------- hero ---------- */
@@ -357,6 +364,7 @@ section{scroll-margin-top:72px}
       <a class="port" href="#credentials" data-sec="credentials"><span class="jack"><i></i><i></i></span><span class="pn">05</span><span data-t="navCreds">Credentials</span></a>
       <a class="port" href="#contact" data-sec="contact"><span class="jack"><i></i><i></i></span><span class="pn">06</span><span data-t="navContact">Contact</span></a>
     </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <button class="lang" id="langBtn" type="button" data-t="langBtn" data-t-aria="langAria">عربي</button>
   </div>
 </header>
@@ -628,6 +636,7 @@ section{scroll-margin-top:72px}
 const arN = (n, f) => n === 0 ? '' : n === 1 ? f[0] : n === 2 ? f[1] : (n <= 10 ? `${n} ${f[2]}` : `${n} ${f[3]}`);
 const T = {
 en:{
+  toLight:'Switch to light mode', toDark:'Switch to dark mode',
   pageTitle:"Eng. Abdullah Bajandooh · Computer Engineer", kGh:'GitHub', ctaCv:'Download CV', sceValid:'Valid until', sceValidV:'March 2027',
   langBtn:'عربي', langAria:'التبديل إلى العربية', fullName:'Abdullah Bajandooh',
   navAbout:'About', navExp:'Experience', navProj:'Projects', navSkills:'Skills', navCreds:'Credentials', navContact:'Contact',
@@ -670,6 +679,7 @@ en:{
   up:(y,m,d)=>`${y}y ${m}m ${d}d`
 },
 ar:{
+  toLight:'التبديل إلى الوضع الفاتح', toDark:'التبديل إلى الوضع الداكن',
   pageTitle:"م. عبدالله باجندوح · مهندس حاسوب", kGh:'GitHub', ctaCv:"تحميل السيرة الذاتية", sceValid:"سارية حتى", sceValidV:"مارس 2027",
   langBtn:'English', langAria:'Switch to English', fullName:'عبدالله باجندوح',
   navAbout:'نبذة', navExp:'الخبرات', navProj:'المشاريع', navSkills:'المهارات', navCreds:'المؤهلات', navContact:'التواصل',
@@ -1064,7 +1074,7 @@ function setLang(l, first){
   lang = l;
   const root = document.documentElement; root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
   try { localStorage.setItem('ab-lang', l); } catch (e) {}
-  applyText(); uptime(); renderGantt(); renderRoles(); renderSkills(); renderCerts(); labelMap();
+  applyText(); if (typeof applyTheme === 'function' && themeBtn) applyTheme(); uptime(); renderGantt(); renderRoles(); renderSkills(); renderCerts(); labelMap();
   if (!nameEdited) nameIn.value = T[lang].sampleName;
   if (!btn.disabled) btn.textContent = T[lang].fSubmit;
   renderSms();
@@ -1072,6 +1082,26 @@ function setLang(l, first){
   if ($('#readout').textContent) $('#readout').textContent = T[lang].scanOk;
 }
 $('#langBtn').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
+
+/* ---------- theme ---------- */
+const themeBtn = $('#themeBtn');
+const sysDark = window.matchMedia('(prefers-color-scheme: dark)');
+let theme = (() => { try { const s = localStorage.getItem('ab-theme'); if (s === 'light' || s === 'dark') return s; } catch (e) {} return null; })();
+const curTheme = () => theme || (sysDark.matches ? 'dark' : 'light');
+function applyTheme(){
+  const t = curTheme(), root = document.documentElement;
+  if (theme) root.setAttribute('data-theme', theme); else root.removeAttribute('data-theme');
+  themeBtn.dataset.mode = t;
+  const label = T[lang][t === 'dark' ? 'toLight' : 'toDark'];
+  themeBtn.setAttribute('aria-label', label); themeBtn.title = label;
+  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', t === 'dark' ? '#0C1513' : '#EDF1EE');
+}
+themeBtn.addEventListener('click', () => {
+  theme = curTheme() === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('ab-theme', theme); } catch (e) {}
+  applyTheme();
+});
+(sysDark.addEventListener ? sysDark.addEventListener.bind(sysDark, 'change') : sysDark.addListener.bind(sysDark))(() => { if (!theme) applyTheme(); });
 
 $('#yr').textContent = NOW.getFullYear();
 buildMap();
