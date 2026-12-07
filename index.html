@@ -84,7 +84,10 @@ svg{flex:none}
 /* ============ header ============ */
 .header{position:sticky;top:0;z-index:50;background:var(--bg);background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
 .header .wrap{display:flex;align-items:center;gap:20px;height:68px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:700;font-size:16px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);white-space:nowrap;min-width:0}
+.brand .bn{display:grid;line-height:1.3;min-width:0}
+.brand .bn b{font-size:15.5px;font-weight:700}
+.brand .bn small{font-size:12.5px;font-weight:500;color:var(--muted)}
 .mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#13294D;color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em;font-family:Arial,var(--font)}
 .nav{display:flex;align-items:center;gap:2px;margin-inline-start:auto}
 .nav a{padding:7px 13px;border-radius:9px;color:var(--muted);text-decoration:none;font-size:15px;font-weight:500;transition:color .2s,background .2s}
@@ -99,17 +102,58 @@ svg{flex:none}
 #themeBtn .i-sun{display:none}
 #themeBtn[data-mode="dark"] .i-sun{display:block}
 #themeBtn[data-mode="dark"] .i-moon{display:none}
-.menu-btn{display:none}
-.mobile-nav{border-top:1px solid var(--line);background:var(--surface)}
-.mobile-nav .wrap{display:grid;padding-block:8px 14px}
-.mobile-nav a{padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500}
-.mobile-nav a:last-child{border-bottom:0}
+/* menu button (mobile) */
+.menu-btn{display:none;align-items:center;gap:10px;height:42px;padding-inline:14px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14.5px var(--font);cursor:pointer;transition:border-color .2s,background .2s}
+.menu-btn:hover{border-color:var(--muted)}
+.bars{position:relative;display:block;width:18px;height:12px}
+.bars i{position:absolute;inset-inline-end:0;height:2px;border-radius:2px;background:currentColor}
+.bars i:nth-child(1){top:0;width:18px}
+.bars i:nth-child(2){top:5px;width:12px}
+.bars i:nth-child(3){top:10px;width:18px}
 @media (max-width:900px){
-  .nav{display:none}
+  .header .wrap{height:64px}
+  .nav,#themeBtn,#langBtn{display:none}
   .menu-btn{display:inline-flex}
   .tools{margin-inline-start:auto}
 }
-@media (max-width:420px){.brand .bn{display:none}.lang-btn .lb{display:none}.lang-btn{width:40px;padding:0}}
+@media (max-width:360px){.menu-btn .mt{display:none}.menu-btn{padding-inline:12px}}
+
+/* side drawer */
+.drawer{position:fixed;inset:0;z-index:90;visibility:hidden;transition:visibility 0s linear .32s}
+.menu-open .drawer{visibility:visible;transition:visibility 0s}
+.scrim{position:absolute;inset:0;background:rgba(6,12,24,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .3s ease}
+.menu-open .scrim{opacity:1}
+.panel{position:absolute;top:0;bottom:0;inset-inline-end:0;display:flex;flex-direction:column;width:min(86vw,380px);background:var(--surface);box-shadow:0 0 60px rgba(0,0,0,.25);overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom,0px)}
+[dir="rtl"] .panel{transform:translateX(-100%)}
+.menu-open .panel{transform:none!important}
+.menu-open,.menu-open body{overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;min-height:64px;border-bottom:1px solid var(--line)}
+.close-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;padding:0}
+.close-btn:hover{border-color:var(--muted)}
+.close-btn svg{width:18px;height:18px}
+.p-cap{padding:20px 22px 8px;font-size:12.5px;font-weight:600;color:var(--muted)}
+[data-lang="en"] .p-cap{text-transform:uppercase;letter-spacing:.1em;font-size:11.5px}
+.panel-nav{display:grid;gap:2px;padding:0 12px}
+.panel-nav a{display:flex;align-items:center;gap:14px;min-height:52px;padding-inline:10px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;transition:background .15s}
+.panel-nav a:hover{background:var(--subtle)}
+.panel-nav a.active{background:var(--accent-soft);color:var(--accent-text)}
+.pi{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--subtle);color:var(--accent-text)}
+.panel-nav a.active .pi{background:var(--surface)}
+.pi svg{width:18px;height:18px}
+.chev{width:16px;height:16px;margin-inline-start:auto;color:var(--muted);opacity:.7}
+.panel-set{display:grid;gap:12px;padding:0 22px}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.set>span{font-size:15px;font-weight:500;color:var(--text)}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:12px;background:var(--subtle)}
+.seg button{min-width:78px;height:34px;padding-inline:12px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:600 13.5px var(--font);cursor:pointer;transition:background .15s,color .15s}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(14,26,43,.14)}
+.panel-foot{display:grid;gap:10px;margin-top:auto;padding:24px 18px 20px}
+.panel-foot .btn{width:100%}
+.btn.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn.btn-primary:hover{filter:brightness(1.1)}
+.btn.btn-outline{border-color:var(--line);background:var(--surface);color:var(--ink)}
+.btn.btn-outline:hover{border-color:var(--muted)}
+.panel:focus{outline:none}
 
 /* ============ buttons ============ */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding-inline:22px;border-radius:12px;border:1px solid transparent;font:600 15.5px var(--font);text-decoration:none;cursor:pointer;transition:transform .12s,background .2s,border-color .2s,color .2s;white-space:nowrap}
@@ -286,7 +330,7 @@ a.c-item:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{
-  .header,.mobile-nav,.tools,.actions,.c-acts,.toast,.skip{display:none!important}
+  .header,.drawer,.tools,.actions,.c-acts,.toast,.skip{display:none!important}
   .hero,.contact,.feature-side{background:none!important;color:#000!important}
   .hero h1,.contact h2,.flow b,.big b,.c-txt span{color:#000!important}
   .section{padding-block:28px}
@@ -300,7 +344,7 @@ a.c-item:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Abdullah Bajandooh">
       <span class="mark">AB</span>
-      <span class="bn"><span class="ar">عبدالله باجندوح</span><span class="en">Abdullah Bajandooh</span></span>
+      <span class="bn"><b><span class="ar">عبدالله باجندوح</span><span class="en">Abdullah Bajandooh</span></b><small><span class="ar">مهندس حاسوب</span><span class="en">Computer Engineer</span></small></span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="#about" data-sec="about"><span class="ar">نبذة</span><span class="en">About</span></a>
@@ -319,22 +363,54 @@ a.c-item:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2
         <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.8 5.7 3.8 9s-1.2 6.3-3.8 9M12 3C9.4 5.7 8.2 8.7 8.2 12s1.2 6.3 3.8 9"/></g></svg>
         <span class="lb"><span class="ar">English</span><span class="en">عربي</span></span>
       </button>
-      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" data-aria-ar="القائمة" data-aria-en="Menu" aria-label="القائمة">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer" aria-haspopup="dialog">
+        <span class="mt"><span class="ar">القائمة</span><span class="en">Menu</span></span>
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>
     </div>
   </div>
-  <nav class="mobile-nav" id="mobileNav" aria-label="Sections" hidden>
-    <div class="wrap">
-      <a href="#about"><span class="ar">نبذة</span><span class="en">About</span></a>
-      <a href="#experience"><span class="ar">الخبرات</span><span class="en">Experience</span></a>
-      <a href="#projects"><span class="ar">المشاريع</span><span class="en">Projects</span></a>
-      <a href="#skills"><span class="ar">المهارات</span><span class="en">Skills</span></a>
-      <a href="#credentials"><span class="ar">المؤهلات</span><span class="en">Credentials</span></a>
-      <a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a>
-    </div>
-  </nav>
 </header>
+
+<div class="drawer" id="drawer">
+  <div class="scrim" data-close></div>
+  <aside class="panel" tabindex="-1" role="dialog" aria-modal="true" data-aria-ar="القائمة" data-aria-en="Menu" aria-label="القائمة">
+    <div class="panel-head">
+      <a class="brand" href="#top" data-close>
+        <span class="mark">AB</span>
+        <span class="bn"><b><span class="ar">عبدالله باجندوح</span><span class="en">Abdullah Bajandooh</span></b><small><span class="ar">مهندس حاسوب</span><span class="en">Computer Engineer</span></small></span>
+      </a>
+      <button class="close-btn" id="closeBtn" type="button" data-close data-aria-ar="إغلاق القائمة" data-aria-en="Close menu" aria-label="إغلاق القائمة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <p class="p-cap"><span class="ar">الأقسام</span><span class="en">Sections</span></p>
+    <nav class="panel-nav" aria-label="Sections">
+      <a href="#about" data-sec="about" data-close><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5a8 8 0 0 1 16 0"/></g></svg></span><span class="ar">نبذة</span><span class="en">About</span><svg class="chev flip" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#experience" data-sec="experience" data-close><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></g></svg></span><span class="ar">الخبرات</span><span class="en">Experience</span><svg class="chev flip" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#projects" data-sec="projects" data-close><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></g></svg></span><span class="ar">المشاريع</span><span class="en">Projects</span><svg class="chev flip" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#skills" data-sec="skills" data-close><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 5l-4 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ar">المهارات</span><span class="en">Skills</span><svg class="chev flip" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#credentials" data-sec="credentials" data-close><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></g></svg></span><span class="ar">المؤهلات</span><span class="en">Credentials</span><svg class="chev flip" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#contact" data-sec="contact" data-close><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></g></svg></span><span class="ar">تواصل</span><span class="en">Contact</span><svg class="chev flip" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+
+    <p class="p-cap"><span class="ar">الإعدادات</span><span class="en">Settings</span></p>
+    <div class="panel-set">
+      <div class="set"><span><span class="ar">اللغة</span><span class="en">Language</span></span>
+        <div class="seg" role="group" aria-label="Language"><button type="button" data-set-lang="ar">العربية</button><button type="button" data-set-lang="en">English</button></div>
+      </div>
+      <div class="set"><span><span class="ar">المظهر</span><span class="en">Appearance</span></span>
+        <div class="seg" role="group" aria-label="Theme"><button type="button" data-set-theme="light"><span class="ar">فاتح</span><span class="en">Light</span></button><button type="button" data-set-theme="dark"><span class="ar">داكن</span><span class="en">Dark</span></button></div>
+      </div>
+    </div>
+
+    <div class="panel-foot">
+      <a class="btn btn-primary" href="#contact" data-close><span class="ar">تواصل معي</span><span class="en">Get in touch</span></a>
+      <a class="btn btn-outline ar" href="cv/Abdullah-Bajandooh-CV-AR.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>تحميل السيرة الذاتية</a>
+      <a class="btn btn-outline en" href="cv/Abdullah-Bajandooh-CV-EN.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download CV</a>
+    </div>
+  </aside>
+</div>
 
 <main id="main">
   <!-- ============ HERO ============ -->
@@ -763,8 +839,11 @@ a.c-item:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2
     const label = TXT[lang()][t === 'dark' ? 'toLight' : 'toDark'];
     themeBtn.setAttribute('aria-label', label); themeBtn.title = label;
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'dark' ? '#0A111C' : '#F6F7F9';
+    $$('[data-set-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === t)));
   }
-  themeBtn.addEventListener('click', () => { theme = curTheme() === 'dark' ? 'light' : 'dark'; store('ab-theme', theme); applyTheme(); });
+  const setTheme = t => { theme = t; store('ab-theme', t); applyTheme(); };
+  themeBtn.addEventListener('click', () => setTheme(curTheme() === 'dark' ? 'light' : 'dark'));
+  $$('[data-set-theme]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.setTheme)));
   if (sysDark.addEventListener) sysDark.addEventListener('change', () => { if (!theme) applyTheme(); });
 
   /* language */
@@ -773,19 +852,43 @@ a.c-item:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2
     document.title = TXT[l].title;
     $$('[data-aria-ar]').forEach(el => el.setAttribute('aria-label', l === 'ar' ? el.dataset.ariaAr : el.dataset.ariaEn));
     const g = $('.glance'); if (g) g.setAttribute('aria-label', TXT[l].glance);
+    $$('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === l)));
     applyTheme();
   }
-  $('#langBtn').addEventListener('click', () => { const l = lang() === 'ar' ? 'en' : 'ar'; store('ab-lang', l); applyLang(l); });
+  const setLang = l => { store('ab-lang', l); applyLang(l); };
+  $('#langBtn').addEventListener('click', () => setLang(lang() === 'ar' ? 'en' : 'ar'));
+  $$('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
 
-  /* mobile menu */
-  const menuBtn = $('#menuBtn'), mnav = $('#mobileNav');
-  const setMenu = open => { mnav.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); };
-  menuBtn.addEventListener('click', () => setMenu(mnav.hidden));
-  mnav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-  window.addEventListener('resize', () => { if (window.innerWidth > 900) setMenu(false); });
+  /* side drawer (mobile) */
+  const menuBtn = $('#menuBtn'), drawer = $('#drawer'), panel = $('.panel'), closeBtn = $('#closeBtn');
+  const isOpen = () => root.classList.contains('menu-open');
+  function openMenu() {
+    root.classList.add('menu-open');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    setTimeout(() => panel.focus({ preventScroll: true }), 60);
+  }
+  function closeMenu(restoreFocus) {
+    if (!isOpen()) return;
+    root.classList.remove('menu-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) menuBtn.focus({ preventScroll: true });
+  }
+  menuBtn.addEventListener('click', openMenu);
+  drawer.addEventListener('click', e => { const c = e.target.closest('[data-close]'); if (c) closeMenu(c.tagName === 'BUTTON' || c.classList.contains('scrim')); });
+  document.addEventListener('keydown', e => {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') { closeMenu(true); return; }
+    if (e.key === 'Tab') {
+      const f = [...panel.querySelectorAll('a[href],button')].filter(el => el.offsetParent !== null);
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  window.addEventListener('resize', () => { if (window.innerWidth > 900) closeMenu(false); });
 
   /* active section in nav */
-  const links = $$('.nav a[data-sec]');
+  const links = $$('.nav a[data-sec], .panel-nav a[data-sec]');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('active', a.dataset.sec === en.target.id)); });
